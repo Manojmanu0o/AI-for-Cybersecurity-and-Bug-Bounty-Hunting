@@ -21,9 +21,10 @@ def run_tool(command, csv_filename=None):
 
         if csv_filename:
             csv_path = os.path.join(EXPORT_FOLDER, csv_filename)
-            with open(csv_path, 'w') as f:
-                for line in result:
-                    f.write(f"{line}\n")
+            # ⚡ Bolt: Write raw bytes directly instead of decoding, splitting, and iterating.
+            # This significantly improves performance when dealing with large outputs from tools like subfinder/gau.
+            with open(csv_path, 'wb') as f:
+                f.write(output)
             response_data['csv_download'] = f"/download/{csv_filename}"
 
         # Ensure OpenWebUI displays entire list
