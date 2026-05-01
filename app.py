@@ -22,8 +22,10 @@ def run_tool(command, csv_filename=None):
         if csv_filename:
             csv_path = os.path.join(EXPORT_FOLDER, csv_filename)
             with open(csv_path, 'w') as f:
-                for line in result:
-                    f.write(f"{line}\n")
+                # ⚡ Bolt: Optimize file I/O performance by writing all lines at once.
+                # Avoids writing large subprocess outputs line-by-line which reduces I/O overhead.
+                if result:
+                    f.write('\n'.join(result) + '\n')
             response_data['csv_download'] = f"/download/{csv_filename}"
 
         # Ensure OpenWebUI displays entire list
