@@ -1,0 +1,3 @@
+## 2024-05-01 - Optimize large tool output writing
+**Learning:** Writing subprocess outputs (like subfinder or nuclei) line-by-line using a `for` loop creates significant I/O bottleneck. Python strings joined in-memory are drastically faster for file writing than many small iterative I/O writes.
+**Action:** Use string joins (`f.write('\n'.join(result) + '\n')`) whenever exporting large tool output collections to single files instead of looping over lines.
